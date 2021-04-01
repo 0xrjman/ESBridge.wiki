@@ -1,1 +1,1 @@
-Platdot
+[communicate with us](https://app.element.io/#/room/#platdot:matrix.org)
