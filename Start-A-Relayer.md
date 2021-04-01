@@ -80,7 +80,7 @@ Then you can find the platdot executable file in this directory `./build/`.
 
 4.Confirm that the command prints the version of platdot.
 
-# Run A Relayer 
+# Ready To Run A Relayer
 
 **Note:** Before running the relayer, you need a multi-signature account, and you are one of the multi-signature accounts.
 ## Create Multi-signature Account
@@ -100,10 +100,96 @@ If you successfully create a multi-signature account, you will see a situation s
 
 ## Setup Configuration File
 
-A configuration file is needed to start the relayer, which contains information about the relayers. 
+A configuration file is needed to start the relayer, which contains information about your account and other relayers. 
 
-Here is a template of the configuration file for reference. 
+Here is a template of the configuration file for reference: [config.json](https://github.com/RJman-self/Platdot/blob/master/config.json)
 
 Later I will explain some of the parameters that need to be configured and teach you how to configure these parameters.
 
-1. 
+### Set your account
+
+Enter your account address in the `from` field.
+
+Enter your alaya account address:
+```json
+"name": "alaya",
+...
+"from": "your-alaya-account-address"
+```
+
+Enter your kusama account address:
+```json
+"name": "kuama",
+...
+"from": "your-kusama-account-address"
+```
+
+### Set relayers' information
+
+**Note:** The addresses you want to set next are all public keys.
+
+Here is a polka address conversion tool that can help you a lot: [Polka Address Conversion](https://polkadot.subscan.io/tools/ss58_transform)
+
+Now we use the multi-signature address created above to illustrate the parameters we need to set, and assume that your account name is Bob.
+
+Then first we open the multi-address details page：
+
+Enter [polkadot app](https://polkadot.js.org/apps/#/accounts) and click the name of multisig account:
+
+![Open multisig account detail](https://cdn.jsdelivr.net/gh/hacpy/PictureBed@master/Platdot/1617257673522-1617257673520.png)
+
+You will see an interface similar to the figure below appear on the right side of the browser：
+
+![Multisig account details](https://cdn.jsdelivr.net/gh/hacpy/PictureBed@master/Platdot/1617257781015-1617257781011.png)
+
+Finally, we start to set up relayers information:
+
+The multi-signature address is the address at the top of the picture above, and then you need to convert it into a public key and fill in the field `MultiSignAddress`：
+```json
+"name": "kusama",
+...
+"MultiSignAddress": "multisig-address-public-key",
+```
+
+`TotalRelayer` and `MultiSignThreshold` are in the threshold box of the above figure. For example, the above figure is 3/5, then TotalRelayer is 5 and MultiSignThreshold is 3.`CurrentRelayerNumber` is your order in the multi-signature account, as shown above, if you are Bob, then your `CurrentRelayerNumber` is 2.
+```json
+"name": "kusama",
+...
+"TotalRelayer": "5",
+"CurrentRelayerNumber": "2",
+"MultiSignThreshold": "3",
+```
+
+`OtherRelayer` is the address of several other people in the multi-signature account, and you also need to convert their addresses into public keys.
+
+```json
+"name": "kusama",
+...
+"OtherRelayer1": "DAVE-address-public-key",
+"OtherRelayer2": "CHARLIE-address-public-key",
+"OtherRelayer3": "ALICE-address-public-key",
+"OtherRelayer4": "EVE-address-public-key",
+```
+
+**Note:** OtherRelayers need to be filled in the order of the above figure. For example, Otherrelayer1 is DAVE, and OtherRelayer2 is CHARLIE, OtherRelayer3 is ALICE, OtherRelayer4 is EVE.
+
+At this point, your Relayer configuration file has been configured and can be used normally, then continue to the next step.
+
+## Import your private key
+
+1.Import your alaya private key
+
+```shell
+./build/platdot accounts import --privateKey "your-private-key" --secp256k1
+```
+
+2.Import your kusama private key 
+
+```shell
+./build/platdot accounts import --privateKey "your-private-key" --sr25519
+```
+
+# Run A Relyer
+```shell
+./build/platdot --config config.json --latest
+```
