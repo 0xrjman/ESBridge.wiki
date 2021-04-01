@@ -1,100 +1,83 @@
-## Step 1: Install Platdot Binary
+# Required Environment
+- Ubuntu18.04
+- Go 1.16.2
+- GCC
+- Platdot
+# Prepare Environment
+## Install Go:
 
-Github Repository: https://github.com/RJman-self/Platdot
-
-## Step 2: Set Config
-
-```json
-{
-  "chains": [
-    {
-      "name": "alaya",
-      "type": "ethereum",
-      "id": "1",
-      "endpoint": "http://localhost:6789",
-      "from": "atp1hfhgzgluf9qneuguyw36jrnnsexn388d2lu6xr",
-      "opts": {
-        "bridge": "atp1ed4mz9wawr7dnnznjx4uuu4uwdquc0wwn9uu96",
-        "erc20Handler": "atp13kpqglnd5xl699smjulk64v048ku7d50c8jt5p",
-        "http": "true",
-        "prefix": "atp",
-        "networkId": "201030"
-      }
-    },
-    {
-      "name": "polkadot",
-      "type": "substrate",
-      "id": "2",
-      "endpoint": "ws://127.0.0.1:9944",
-      "from": "12pkkkKCovEzByPTjjK1qtKwPi1Pto1AX519UxTU4FJx6iGJ",
-      "latestBlock": "true",
-      "opts": {
-        "MultiSignAddress": "0x83b0e4664507e7072dd2b30e9c5f68a708979e741a965048fb1ccbc61bd331f5",
-        "TotalRelayer": "3",
-        "CurrentRelayerNumber": "2",
-        "MultiSignThreshold": "2",
-        "OtherRelayer1": "0x0a19674301c56a1721feb98dbe93cfab911a8c1bed127f598ef93b374bcc6e71",
-        "OtherRelayer2": "0x923eeef27b93315c97e63e0c1284b7433ffbc413a58da0626a63955a48586075",
-        "ResourceId": "0x0000000000000000000000000000000000000000000000000000000000000000",
-        "MaxWeight": "22698000000",
-        "DestId": "1"
-      }
-    }
-  ]
-}
+1.Go download
+```shell
+wget https://golang.org/dl/go1.16.2.linux-amd64.tar.gz
 ```
 
-### 1. Set Chain
+2.Extract the archive you downloaded into /usr/local, creating a Go tree in /usr/local/go.
+Important: This step will remove a previous installation at /usr/local/go, if any, prior to extracting. Please back up any data before proceeding.
 
-```json
-"name": "Chain name",
-"type": "Chain type(substrate/eth)",
-"id": "Chain ID set by the contract",
-"endpoint": "http/ws url",
-// alaya
-"networkId": "Alaya chain id",
-// polka
-"DestId": "Equivalent to the id of another chain",
+For example, run the following as root or through sudo:
+```shell
+sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.16.2.linux-amd64.tar.gz
 ```
 
-### 2. Set alaya address
+3.Add /usr/local/go/bin to the PATH environment variable.
+You can do this by adding the following line to your $HOME/.profile or /etc/profile or ```~/.bashrc``` (for a system-wide installation):
+```shell
+export PATH=$PATH:/usr/local/go/bin
+```
+**Note:** Changes made to a profile file may not apply until the next time you log into your computer. To apply the changes immediately, just run the shell commands directly or execute them from the profile using a command such as ```source ~/.bashrc```.
 
-```json
-"from": "sender",
-"bridge": "Bridge contract address",
-"erc20Handler": "Erc20Handler contract address",
-"prefix": "chain address prefix",
+4.Verify that you've installed Go by opening a command prompt and typing the following command.
+```shell
+go version
 ```
 
-### 3. Set polka address
+5.Confirm that the command prints the installed version of Go.
 
-![https://cdn.jsdelivr.net/gh/hacpy/PictureBed@master/Platdot/1616484525837-1616484525833.png](https://cdn.jsdelivr.net/gh/hacpy/PictureBed@master/Platdot/1616484525837-1616484525833.png)
+## Install GCC
 
-```json
-"from": "your polka address",
-"MultiSignAddress": "Multisig address public key",
-"MultiSignThreshold": "Only when reach the threshold, transactions can be executed",
-"TotalRelayer": "Sign the address with the number of people, there is 3",
-"CurrentRelayerNumber": "You sign in the order，your order is 2 in the image above",
-"OtherRelayer1": "The public key of address `5FHneW...M694ty`",
-"OtherRelayer2": "The public key of address `5Grwva...GKutQY`",
-"ResourceId": "Resource Id set by the contract",
-"MaxWeight": "Just remain the same",
+1.Start by updating the packages list:
+```shell
+sudo apt update
 ```
 
-- [Get Polka Public Key From Address](https://polkadot.subscan.io/tools/ss58_transform?)
+2.Install the build-essential package by typing:
+```shell
+sudo apt install build-essential
+```
+The command installs a bunch of new packages including gcc, g++ and make.
 
-## Step 3: Import Account From Private Key
-
-```bash
-# import eth account
-platdot accounts import --privateKey "your-alaya-private-key" --secp256k1
-# import substrate account 
-platdot accounts import --privateKey "your-polka-private-key" --sr25519
+3.To validate that the GCC compiler is successfully installed, use the `gcc --version` command which prints the GCC version:
+```shell
+gcc --version
 ```
 
-## Step 4: Run Relayer
+4.Confirm that the command prints the version of GCC.
 
-```bash
-platdot --config config.json --latest
+That’s it. GCC and Make are now installed on your system, and you can start using it.
+## Install Platdot From Source
+
+1.Download platdot source code:
+
+If you don't have a git command, you can install it by command `sudo apt install git`.
+
+Then get source code by git:
+```shell
+git clone https://github.com/RJman-self/Platdot
 ```
+
+2.Compile platdot
+
+Execute the following command, you will enter platdot directory and compile platdot：
+```shell
+cd Platdot && make build
+```
+Then you can find the platdot executable file in this directory `./build/`.
+
+3.To validate that the platdot is successfully built.
+```shell
+./build/platdot --version
+```
+
+4.Confirm that the command prints the version of platdot.
+
+# Run A Relayer 
