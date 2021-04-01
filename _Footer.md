@@ -1,1 +1,1 @@
-[communicate with us](https://app.element.io/#/room/#platdot:matrix.org)
+[communicate with us](https://matrix.to/#/#platdot:matrix.org?via=matrix.org)
