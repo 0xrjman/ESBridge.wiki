@@ -2,6 +2,7 @@
 - Go
 - GCC
 - Platdot
+- A deployed smart [contract](https://github.com/RJman-self/Platdot-solidity) in EVM
 # Prepare Environment
 ## Install Go:
 
