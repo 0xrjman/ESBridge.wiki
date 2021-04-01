@@ -1,6 +1,5 @@
 # Required Environment
-- Ubuntu18.04
-- Go 1.16.2
+- Go
 - GCC
 - Platdot
 # Prepare Environment
